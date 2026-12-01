@@ -191,4 +191,41 @@ class ExpedienteClinicoServiceTest {
         assertEquals(200L, lista.get(1).id());
         assertEquals("Primera sesión", lista.get(1).notasClinicas());
     }
+
+    @Test
+    @DisplayName("Debe persistir signos vitales, diagnóstico CIE-10 y ocasión de servicio en evolución clínica")
+    void debeGuardarSignosVitalesYDiagnosticoCie10() {
+        when(expedienteRepository.findById(10L)).thenReturn(Optional.of(expediente));
+        when(evolucionRepository.save(any(EvolucionTratamiento.class))).thenAnswer(invocation -> {
+            EvolucionTratamiento ev = invocation.getArgument(0);
+            ev.setId(30L);
+            return ev;
+        });
+
+        EvolucionAgregarRequest request = new EvolucionAgregarRequest(
+                null,
+                null,
+                "Paciente hipertenso controlado. Se realiza profilaxis sin complicaciones.",
+                "General",
+                "Profilaxis",
+                LocalDate.of(2026, 11, 30),
+                120,
+                80,
+                98,
+                74,
+                36.5,
+                70.0,
+                1.70,
+                "K05.0 - Gingivitis aguda",
+                "PRIMERA_VEZ"
+        );
+
+        EvolucionTratamientoDTO res = expedienteService.agregarEvolucion(10L, request);
+
+        assertEquals(120, res.taSistolica());
+        assertEquals(80, res.taDiastolica());
+        assertEquals(98, res.glucosa());
+        assertEquals("K05.0 - Gingivitis aguda", res.diagnosticoCie10());
+        assertEquals("PRIMERA_VEZ", res.ocasionServicio());
+    }
 }

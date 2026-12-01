@@ -11,6 +11,15 @@ public record EvolucionTratamientoDTO(
         String notasClinicas,
         String piezaDental,
         String procedimiento,
-        LocalDate fechaRegistro
+        LocalDate fechaRegistro,
+        Integer taSistolica,
+        Integer taDiastolica,
+        Integer glucosa,
+        Integer frecuenciaCardiaca,
+        Double temperatura,
+        Double peso,
+        Double talla,
+        String diagnosticoCie10,
+        String ocasionServicio
 ) {
 }

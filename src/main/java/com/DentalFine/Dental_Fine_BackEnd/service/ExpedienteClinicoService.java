@@ -60,6 +60,7 @@ public class ExpedienteClinicoService {
         nuevo.setAlergias("Ninguna");
         nuevo.setEnfermedadesCronicas("Ninguna");
         nuevo.setTipoSanguineo("O+");
+        nuevo.setFechaCreacion(LocalDate.now());
 
         nuevo = expedienteRepository.save(nuevo);
 
@@ -84,7 +85,18 @@ public class ExpedienteClinicoService {
             od.setEstadoDientes(new HashMap<>());
         }
 
-        od.setEstadoDientes(request.estadoDientes());
+        if (request.estadoDientes() != null) {
+            od.setEstadoDientes(request.estadoDientes());
+        }
+        if (request.bolsaPeriodontal() != null) {
+            od.setBolsaPeriodontal(request.bolsaPeriodontal());
+        }
+        if (request.gingivitis() != null) {
+            od.setGingivitis(request.gingivitis());
+        }
+        if (request.observacionesPeriodontales() != null) {
+            od.setObservacionesPeriodontales(request.observacionesPeriodontales());
+        }
         return odontogramaRepository.save(od);
     }
 
@@ -112,6 +124,17 @@ public class ExpedienteClinicoService {
         ev.setProcedimiento(request.procedimiento());
         ev.setFechaRegistro(request.fechaRegistro() != null ? request.fechaRegistro() : LocalDate.now());
 
+        // Signos Vitales / Somatometría y Diagnóstico CIE-10
+        ev.setTaSistolica(request.taSistolica());
+        ev.setTaDiastolica(request.taDiastolica());
+        ev.setGlucosa(request.glucosa());
+        ev.setFrecuenciaCardiaca(request.frecuenciaCardiaca());
+        ev.setTemperatura(request.temperatura());
+        ev.setPeso(request.peso());
+        ev.setTalla(request.talla());
+        ev.setDiagnosticoCie10(request.diagnosticoCie10());
+        ev.setOcasionServicio(request.ocasionServicio());
+
         EvolucionTratamiento guardada = evolucionRepository.save(ev);
         return mapToDTO(guardada);
     }
@@ -137,7 +160,16 @@ public class ExpedienteClinicoService {
                 ev.getNotasClinicas(),
                 ev.getPiezaDental(),
                 ev.getProcedimiento(),
-                ev.getFechaRegistro()
+                ev.getFechaRegistro(),
+                ev.getTaSistolica(),
+                ev.getTaDiastolica(),
+                ev.getGlucosa(),
+                ev.getFrecuenciaCardiaca(),
+                ev.getTemperatura(),
+                ev.getPeso(),
+                ev.getTalla(),
+                ev.getDiagnosticoCie10(),
+                ev.getOcasionServicio()
         );
     }
 
@@ -146,7 +178,7 @@ public class ExpedienteClinicoService {
         Paciente paciente = pacienteRepository.findById(pacienteId)
                 .orElseThrow(() -> new IllegalArgumentException("Paciente no encontrado"));
 
-        // 1. Actualizar Ficha de Identificación del Paciente (NOM-004) si se reciben
+        // 1. Actualizar Ficha de Identificación del Paciente si se reciben
         if (request.fechaNacimiento() != null) paciente.setFechaNacimiento(request.fechaNacimiento());
         if (request.sexo() != null) paciente.setSexo(request.sexo());
         if (request.direccion() != null) paciente.setDireccion(request.direccion());
@@ -158,12 +190,10 @@ public class ExpedienteClinicoService {
         ExpedienteClinico expediente = expedienteRepository.findByPacienteId(pacienteId)
                 .orElseGet(() -> crearExpediente(paciente));
 
-        // 3. Actualizar antecedentes generales
+        // 3. Antecedentes generales y Personales Patológicos (APP)
         if (request.alergias() != null) expediente.setAlergias(request.alergias());
         if (request.enfermedadesCronicas() != null) expediente.setEnfermedadesCronicas(request.enfermedadesCronicas());
         if (request.tipoSanguineo() != null) expediente.setTipoSanguineo(request.tipoSanguineo());
-
-        // 4. Actualizar Alertas Médicas Estomatológicas (NOM-013)
         if (request.alergiaAnestesia() != null) expediente.setAlergiaAnestesia(request.alergiaAnestesia());
         if (request.alergiaLatex() != null) expediente.setAlergiaLatex(request.alergiaLatex());
         if (request.hipertension() != null) expediente.setHipertension(request.hipertension());
@@ -172,6 +202,44 @@ public class ExpedienteClinicoService {
         if (request.problemasCoagulacion() != null) expediente.setProblemasCoagulacion(request.problemasCoagulacion());
         if (request.embarazo() != null) expediente.setEmbarazo(request.embarazo());
         if (request.medicamentosActuales() != null) expediente.setMedicamentosActuales(request.medicamentosActuales());
+
+        if (request.enfermedadesInfectocontagiosas() != null) expediente.setEnfermedadesInfectocontagiosas(request.enfermedadesInfectocontagiosas());
+        if (request.asmaEpoc() != null) expediente.setAsmaEpoc(request.asmaEpoc());
+        if (request.epilepsia() != null) expediente.setEpilepsia(request.epilepsia());
+        if (request.enfermedadRenalHepatica() != null) expediente.setEnfermedadRenalHepatica(request.enfermedadRenalHepatica());
+        if (request.osteoporosisBifosfonatos() != null) expediente.setOsteoporosisBifosfonatos(request.osteoporosisBifosfonatos());
+        if (request.trastornosTiroideos() != null) expediente.setTrastornosTiroideos(request.trastornosTiroideos());
+        if (request.fiebreReumatica() != null) expediente.setFiebreReumatica(request.fiebreReumatica());
+        if (request.cirugiasHospitalizaciones() != null) expediente.setCirugiasHospitalizaciones(request.cirugiasHospitalizaciones());
+        if (request.transfusionesSanguineas() != null) expediente.setTransfusionesSanguineas(request.transfusionesSanguineas());
+        if (request.enfermedadesControladas() != null) expediente.setEnfermedadesControladas(request.enfermedadesControladas());
+        if (request.medicamentosPrevios() != null) expediente.setMedicamentosPrevios(request.medicamentosPrevios());
+
+        // 4. Antecedentes Heredofamiliares (AHF)
+        if (request.ahfDiabetes() != null) expediente.setAhfDiabetes(request.ahfDiabetes());
+        if (request.ahfHipertension() != null) expediente.setAhfHipertension(request.ahfHipertension());
+        if (request.ahfCardiopatias() != null) expediente.setAhfCardiopatias(request.ahfCardiopatias());
+        if (request.ahfCancer() != null) expediente.setAhfCancer(request.ahfCancer());
+        if (request.ahfCoagulopatias() != null) expediente.setAhfCoagulopatias(request.ahfCoagulopatias());
+        if (request.ahfObservaciones() != null) expediente.setAhfObservaciones(request.ahfObservaciones());
+
+        // 5. Antecedentes Personales No Patológicos (APNP) y Hábitos
+        if (request.tabaquismo() != null) expediente.setTabaquismo(request.tabaquismo());
+        if (request.alcoholismo() != null) expediente.setAlcoholismo(request.alcoholismo());
+        if (request.otrasSustancias() != null) expediente.setOtrasSustancias(request.otrasSustancias());
+        if (request.frecuenciaCepillado() != null) expediente.setFrecuenciaCepillado(request.frecuenciaCepillado());
+        if (request.usaHiloDental() != null) expediente.setUsaHiloDental(request.usaHiloDental());
+        if (request.bruxismo() != null) expediente.setBruxismo(request.bruxismo());
+        if (request.embarazoSemanas() != null) expediente.setEmbarazoSemanas(request.embarazoSemanas());
+        if (request.lactancia() != null) expediente.setLactancia(request.lactancia());
+
+        // 6. Antecedentes Estomatológicos
+        if (request.motivoConsultaInicial() != null) expediente.setMotivoConsultaInicial(request.motivoConsultaInicial());
+        if (request.ultimaVisitaDental() != null) expediente.setUltimaVisitaDental(request.ultimaVisitaDental());
+        if (request.sangradoEncias() != null) expediente.setSangradoEncias(request.sangradoEncias());
+        if (request.sensibilidadDental() != null) expediente.setSensibilidadDental(request.sensibilidadDental());
+        if (request.dolorAtm() != null) expediente.setDolorAtm(request.dolorAtm());
+        if (request.reaccionesAdversasDentales() != null) expediente.setReaccionesAdversasDentales(request.reaccionesAdversasDentales());
 
         expediente = expedienteRepository.save(expediente);
         inicializarColecciones(expediente);

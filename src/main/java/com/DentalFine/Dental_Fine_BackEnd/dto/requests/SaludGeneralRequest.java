@@ -6,7 +6,8 @@ public record SaludGeneralRequest(
         String alergias,
         String enfermedadesCronicas,
         String tipoSanguineo,
-        // Alertas Médicas Estomatológicas (NOM-013-SSA2-2015)
+
+        // Antecedentes Personales Patológicos (APP)
         Boolean alergiaAnestesia,
         Boolean alergiaLatex,
         Boolean hipertension,
@@ -15,7 +16,45 @@ public record SaludGeneralRequest(
         Boolean problemasCoagulacion,
         Boolean embarazo,
         String medicamentosActuales,
-        // Ficha de Identificación (NOM-004-SSA3-2012)
+        Boolean enfermedadesInfectocontagiosas,
+        Boolean asmaEpoc,
+        Boolean epilepsia,
+        Boolean enfermedadRenalHepatica,
+        Boolean osteoporosisBifosfonatos,
+        Boolean trastornosTiroideos,
+        Boolean fiebreReumatica,
+        String cirugiasHospitalizaciones,
+        Boolean transfusionesSanguineas,
+        Boolean enfermedadesControladas,
+        String medicamentosPrevios,
+
+        // Antecedentes Heredofamiliares (AHF)
+        Boolean ahfDiabetes,
+        Boolean ahfHipertension,
+        Boolean ahfCardiopatias,
+        Boolean ahfCancer,
+        Boolean ahfCoagulopatias,
+        String ahfObservaciones,
+
+        // Antecedentes Personales No Patológicos (APNP) y Hábitos
+        Boolean tabaquismo,
+        Boolean alcoholismo,
+        Boolean otrasSustancias,
+        String frecuenciaCepillado,
+        Boolean usaHiloDental,
+        Boolean bruxismo,
+        Integer embarazoSemanas,
+        Boolean lactancia,
+
+        // Antecedentes Estomatológicos
+        String motivoConsultaInicial,
+        String ultimaVisitaDental,
+        Boolean sangradoEncias,
+        Boolean sensibilidadDental,
+        Boolean dolorAtm,
+        String reaccionesAdversasDentales,
+
+        // Ficha de Identificación
         LocalDate fechaNacimiento,
         String sexo,
         String direccion,

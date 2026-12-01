@@ -48,6 +48,13 @@ public class Cita {
     @jakarta.persistence.Column(columnDefinition = "boolean default true")
     private Boolean activo = true;
 
+    // Pre-triaje clínico ingresado al agendar cita online
+    private String motivoConsulta;
+    private String signosSintomas;
+    private String tiempoEvolucion;
+    private String medicamentosTomados;
+    private Boolean ayudoMedicamento;
+
     @ToString.Exclude
     @com.fasterxml.jackson.annotation.JsonIgnore
     @OneToOne(mappedBy = "cita", cascade = CascadeType.ALL, fetch = jakarta.persistence.FetchType.LAZY)

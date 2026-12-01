@@ -33,4 +33,8 @@ public class Odontograma {
     @JdbcTypeCode(SqlTypes.JSON)
     @Column(columnDefinition = "jsonb")
     private Map<String, Object> estadoDientes;
+
+    private Boolean bolsaPeriodontal = false;
+    private Boolean gingivitis = false;
+    private String observacionesPeriodontales;
 }

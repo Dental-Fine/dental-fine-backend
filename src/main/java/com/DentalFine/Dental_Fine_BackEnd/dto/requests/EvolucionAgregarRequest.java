@@ -10,6 +10,26 @@ public record EvolucionAgregarRequest(
         String notasClinicas,
         String piezaDental,
         String procedimiento,
-        LocalDate fechaRegistro
+        LocalDate fechaRegistro,
+        Integer taSistolica,
+        Integer taDiastolica,
+        Integer glucosa,
+        Integer frecuenciaCardiaca,
+        Double temperatura,
+        Double peso,
+        Double talla,
+        String diagnosticoCie10,
+        String ocasionServicio
 ) {
+    public EvolucionAgregarRequest(
+            Long citaId,
+            Long dentistaId,
+            String notasClinicas,
+            String piezaDental,
+            String procedimiento,
+            LocalDate fechaRegistro
+    ) {
+        this(citaId, dentistaId, notasClinicas, piezaDental, procedimiento, fechaRegistro,
+                null, null, null, null, null, null, null, null, null);
+    }
 }

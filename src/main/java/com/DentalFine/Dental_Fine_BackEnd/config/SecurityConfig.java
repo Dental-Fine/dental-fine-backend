@@ -40,6 +40,7 @@ public class SecurityConfig {
                         .requestMatchers(HttpMethod.POST, "/auth/login").permitAll()
                         .requestMatchers("/ws-dentalfine/**").permitAll()
                         .requestMatchers("/error").permitAll()
+                        .requestMatchers("/expedientes/**").hasAnyAuthority("ROLE_ADMIN", "ROLE_DENTISTA", "ROLE_RECEPCIONISTA")
                         .requestMatchers("/pacientes/**", "/citas/**", "/servicios/**", "/dentistas/**").authenticated()
                         .anyRequest().authenticated()
                 )

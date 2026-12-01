@@ -28,6 +28,17 @@ public class EvolucionTratamiento {
     private String piezaDental;
     private String procedimiento;
 
+    // Signos Vitales / Somatometría y Diagnóstico CIE-10 (Referencia IMSS ECE)
+    private Integer taSistolica;
+    private Integer taDiastolica;
+    private Integer glucosa;
+    private Integer frecuenciaCardiaca;
+    private Double temperatura;
+    private Double peso;
+    private Double talla;
+    private String diagnosticoCie10;
+    private String ocasionServicio;
+
     @JsonIgnoreProperties({"hibernateLazyInitializer", "handler", "usuario"})
     @ManyToOne(fetch = jakarta.persistence.FetchType.LAZY)
     @JoinColumn(name = "dentista_id")

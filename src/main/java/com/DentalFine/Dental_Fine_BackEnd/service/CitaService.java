@@ -100,6 +100,11 @@ public class CitaService {
         cita.setFechaHoraFin(datos.fechaHoraFin());
         cita.setEstado(Estado.PENDIENTE);
         cita.setFechaCreacion(LocalDate.now());
+        cita.setMotivoConsulta(datos.motivoConsulta());
+        cita.setSignosSintomas(datos.signosSintomas());
+        cita.setTiempoEvolucion(datos.tiempoEvolucion());
+        cita.setMedicamentosTomados(datos.medicamentosTomados());
+        cita.setAyudoMedicamento(datos.ayudoMedicamento());
 
         Cita guardada = citaRepo.save(cita);
 
@@ -195,10 +200,17 @@ public class CitaService {
                         cita.getPaciente().getTelefono(), cita.getPaciente().getCorreo()),
                 null, // TipoServicio is removed from Cita
                 cita.getFechaHoraInicio(),
-                "Cita Programada", // Default name
+                cita.getMotivoConsulta() != null && !cita.getMotivoConsulta().isBlank()
+                        ? cita.getMotivoConsulta()
+                        : "Cita Programada",
                 0f, // Default amount, ticket handles real amounts
                 cita.getEstado() != null ? cita.getEstado().name() : null,
-                cita.getFechaCreacion());
+                cita.getFechaCreacion(),
+                cita.getMotivoConsulta(),
+                cita.getSignosSintomas(),
+                cita.getTiempoEvolucion(),
+                cita.getMedicamentosTomados(),
+                cita.getAyudoMedicamento());
     }
 
     @Transactional

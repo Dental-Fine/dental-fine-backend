@@ -12,5 +12,25 @@ public record CitaResumenDTO(
         String nombre,
         float monto,
         String estado,
-        LocalDate fechaCreacion
-) {}
+        LocalDate fechaCreacion,
+        String motivoConsulta,
+        String signosSintomas,
+        String tiempoEvolucion,
+        String medicamentosTomados,
+        Boolean ayudoMedicamento
+) {
+    public CitaResumenDTO(
+            Long id,
+            DentistaDTO dentista,
+            PacienteDTO paciente,
+            ServicioDTO tipoServicio,
+            LocalDateTime fecha,
+            String nombre,
+            float monto,
+            String estado,
+            LocalDate fechaCreacion
+    ) {
+        this(id, dentista, paciente, tipoServicio, fecha, nombre, monto, estado, fechaCreacion,
+                null, null, null, null, null);
+    }
+}

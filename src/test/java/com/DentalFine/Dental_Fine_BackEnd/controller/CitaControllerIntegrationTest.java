@@ -17,7 +17,9 @@ import org.springframework.transaction.annotation.Transactional;
 
 import java.time.LocalDateTime;
 
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
 @SpringBootTest
 @AutoConfigureMockMvc
@@ -90,5 +92,17 @@ class CitaControllerIntegrationTest {
                     int statusCode = result.getResponse().getStatus();
                     org.junit.jupiter.api.Assertions.assertTrue(statusCode == 200 || statusCode == 201 || statusCode == 400 || statusCode == 404);
                 });
+    }
+
+    @Test
+    void expedienteClinico_retorna403_paraRolPaciente() throws Exception {
+        Usuario pacienteUser = new Usuario(null, "pacienterbac@dentalfine.com", "password", Rol.ROLE_PACIENTE);
+        usuarioRepository.save(pacienteUser);
+        String tokenPaciente = tokenService.generarToken(pacienteUser);
+        Long idPaciente = pacienteRepo.findAll().get(0).getId();
+
+        mockMvc.perform(get("/expedientes/paciente/" + idPaciente)
+                        .header("Authorization", "Bearer " + tokenPaciente))
+                .andExpect(status().isForbidden());
     }
 }
